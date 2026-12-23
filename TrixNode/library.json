@@ -1,6 +1,6 @@
 {
   "name": "TrixNode",
-  "version": "1.2.0",
+  "version": "1.3.0",
   "description": "Common runtime for TRIX IoT nodes: provisioning, MQTT protocol trix-node/1, signed OTA",
   "keywords": "trix, mqtt, ota, esp32",
   "frameworks": "arduino",

@@ -56,6 +56,12 @@ class TrixNode {
   void setResetPin(int pin) { _resetPin = pin; }   // default 0 (BOOT); -1 = none
   void setDefaultInterval(uint32_t seconds) { _defaultInterval = seconds; }
   void setStatusLed(int pin) { _ledPin = pin; }
+  // SoftAP name of the setup page: "<prefix>-xxxxxx" (last 3 MAC bytes).
+  // prefix must outlive the node (use a string literal). Call before begin().
+  void setPortalPrefix(const char* prefix) { _portalPrefix = prefix; }
+  // Default device id: "<prefix>-xxxxxx" instead of "<type>-xxxxxx". The OTA
+  // type does not change. Same lifetime rule; call before begin().
+  void setIdPrefix(const char* prefix) { _idPrefix = prefix; }
   void onCommand(CommandHandler handler) { _onCommand = handler; }
   // Root CAs (PEM) that MQTT over TLS and HTTPS provisioning must chain to.
   // Default: TRIX_ROOT_CAS (Let's Encrypt + Google Trust Services). A lab
@@ -94,6 +100,8 @@ class TrixNode {
   uint32_t intervalSeconds() const { return _interval; }
 
  private:
+  const char* _portalPrefix = "trix-setup";
+  const char* _idPrefix = nullptr;
   void loadSettings();
   bool haveNetworkSettings() const;
   bool connectWifi(uint32_t timeoutMs);

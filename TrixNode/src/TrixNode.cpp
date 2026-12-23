@@ -49,7 +49,7 @@ void TrixNode::loadSettings() {
   if (!_deviceId[0]) {
     uint8_t mac[6];
     WiFi.macAddress(mac);
-    snprintf(_deviceId, sizeof(_deviceId), "%s-%02x%02x%02x", _type, mac[3], mac[4], mac[5]);
+    snprintf(_deviceId, sizeof(_deviceId), "%s-%02x%02x%02x", _idPrefix ? _idPrefix : _type, mac[3], mac[4], mac[5]);
   }
   if (_interval < 5 || _interval > 86400) _interval = _defaultInterval;
 }
@@ -712,7 +712,7 @@ bool TrixNode::runPortal() {
   uint8_t mac[6];
   WiFi.macAddress(mac);
   char apName[32];
-  snprintf(apName, sizeof(apName), "trix-setup-%02x%02x%02x", mac[3], mac[4], mac[5]);
+  snprintf(apName, sizeof(apName), "%s-%02x%02x%02x", _portalPrefix, mac[3], mac[4], mac[5]);
 
   WiFi.mode(WIFI_AP_STA);
   WiFi.softAP(apName);

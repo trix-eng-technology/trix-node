@@ -17,7 +17,7 @@ Reference firmware for IoT devices that report to TRIX Monitor over the `trix-no
 ## เริ่มอุปกรณ์ WiFi
 
 1. ติดตั้ง [PlatformIO](https://platformio.org/) แล้วคัดลอก `examples/bme280-node` ไปเป็นโปรเจกต์ใหม่
-   - แก้ `symlink://../../TrixNode` ใน `platformio.ini` ให้ชี้มาที่ `TrixNode`
+   - แก้ `symlink://../../TrixNode` ใน `platformio.ini` ให้ชี้มาที่ `TrixNode` หรือใช้ `lib_deps = https://github.com/trix-eng-technology/trix-node.git` ได้เลย
    - ตั้ง `FW_TYPE` และ `FW_VERSION`
 2. ถ้าจะใช้ OTA: `cp include/trix_ota_pubkey.example.h include/trix_ota_pubkey.h` แล้วใส่ public key ที่ได้จาก TRIX
    ไม่มีไฟล์นี้ อุปกรณ์ก็ทำงานได้ แค่ไม่อัปเดต firmware ทางอากาศ
